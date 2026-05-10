@@ -1,0 +1,35 @@
+<idea-plugin>
+    <id>com.fgz.taskmanager</id>
+    <name>FGZ Task Manager</name>
+    <version>1.0.0</version>
+    <vendor email="support@fgz.com" url="https://www.fgz.com">FGZ</vendor>
+
+    <description><![CDATA[
+        轻量级IDEA任务管理插件，支持需求的新增、删除、优先级标注、紧急程度标注、截止日期设置等核心操作。
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li>v1.0.0 - 初始版本，支持需求管理核心功能</li>
+        </ul>
+    ]]></change-notes>
+
+    <idea-version since-build="201.0"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="FGZ Task Manager"
+                    anchor="right"
+                    factoryClass="com.fgz.taskmanager.ui.TaskManagerToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="FGZ.TaskManager.TogglePanel"
+                class="com.fgz.taskmanager.action.ToggleTaskPanelAction"
+                text="Toggle Task Manager Panel"
+                description="Toggle Task Manager Panel">
+            <keyboard-shortcut first-keystroke="ctrl shift T" keymap="$default"/>
+        </action>
+    </actions>
+
+    <depends>com.intellij.modules.platform</depends>
+</idea-plugin>
